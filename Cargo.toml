@@ -1,0 +1,34 @@
+[package]
+name = "egui_debug_kit"
+version = "0.1.0"
+edition = "2021"
+description = "Reusable egui widgets and dark theme for game debug / inspector panels"
+license = "MIT"
+readme = "README.md"
+rust-version = "1.95"
+
+[dependencies]
+egui = "0.36"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+# glow only: avoid eframe's default wgpu on Windows (gpu-allocator vs windows crate mismatch)
+eframe = { version = "0.36", optional = true, default-features = false, features = [
+    "accesskit",
+    "default_fonts",
+    "glow",
+] }
+
+[features]
+default = ["demo"]
+demo = ["dep:eframe"]
+
+[[bin]]
+name = "demo"
+path = "src/bin/demo.rs"
+required-features = ["demo"]
+
+[[example]]
+name = "minimal_panel"
+path = "examples/minimal_panel.rs"
+required-features = ["demo"]
+
